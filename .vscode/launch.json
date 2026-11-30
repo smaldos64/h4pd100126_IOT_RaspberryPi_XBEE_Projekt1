@@ -1,0 +1,36 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug RP5 LED Timer (gdb)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/blink_pin32",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "preLaunchTask": "Build RP5 LED Timer",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        },
+        {
+          "description": "Pass real-time timer signals without stopping debugger",
+          "text": "handle SIG34 nostop noprint pass",
+          "ignoreFailures": true
+        },
+        {
+          "description": "Pass SIGRTMIN without stopping debugger",
+          "text": "handle SIGRTMIN nostop noprint pass",
+          "ignoreFailures": true
+        }
+      ]
+    }
+  ]
+}
