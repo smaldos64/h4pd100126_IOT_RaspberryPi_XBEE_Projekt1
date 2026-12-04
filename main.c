@@ -296,7 +296,7 @@ int main(void) {
     }
 
     timer_t timer_id;
-    if (setup_1hz_timer(&timer_id) != 0) {
+     if (setup_1hz_timer(&timer_id) != 0) {
         close(g_serial_fd);
         g_serial_fd = -1;
         gpiod_line_request_release(request);
